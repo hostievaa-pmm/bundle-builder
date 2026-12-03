@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="b0092a78-8572-45d1-a1b3-f8ef38b088e8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/spacing.css">
+  <script src="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: rgb(249,249,249); font-family: Onest, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: rgb(29,29,27); }
+    a { color: rgb(29,29,27); }
+    a:hover { color: rgb(92,94,96); }
+  </style>
+</helmet>
+<div style="padding: 80px; display: flex; flex-direction: column; gap: 96px; font-family: Onest, sans-serif; width: max-content;">
+
+  <section style="display: flex; flex-direction: column; gap: 16px; max-width: 1100px;">
+    <span style="font-size: 13px; letter-spacing: 0.6px; color: rgb(117,119,122);">PERLA HELSA · BUILD YOUR OWN BUNDLE</span>
+    <h1 style="margin: 0; font-size: 58px; line-height: 58px; font-weight: 400; letter-spacing: -0.5px;">Збери свій набір — стани, компоненти, звіт</h1>
+    <p style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 200;">Живий прототип: <a href="Bundle%20Builder.dc.html">Bundle Builder</a>. Кожен кадр нижче — той самий компонент у заданому стані, з робочими контролами.</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px;">
+    <h2 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.5px;">Мобільна версія · 390px</h2>
+    <div style="display: flex; gap: 40px; flex-wrap: wrap; max-width: 2300px;">
+      <sc-for list="{{ mobileStates }}" as="s" hint-placeholder-count="10">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="border-radius: 99px; background: rgb(29,29,27); color: #fff; padding: 4px 10px; font-size: 13px; font-weight: 600;">{{ s.n }}</span><span style="font-size: 16px; font-weight: 500;">{{ s.t }}</span></div>
+          <div style="width: 390px; height: 844px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);">
+            <dc-import name="Bundle Builder" preset="{{ s.p }}" frame-width="{{ 390 }}" frame-height="{{ 844 }}" hint-size="390px,844px" style="width: 390px; height: 844px;"></dc-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px;">
+    <h2 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.5px;">Десктоп · 1440px</h2>
+    <div style="display: flex; gap: 40px; flex-wrap: wrap; max-width: 3000px;">
+      <sc-for list="{{ deskStates }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="border-radius: 99px; background: rgb(29,29,27); color: #fff; padding: 4px 10px; font-size: 13px; font-weight: 600;">{{ s.n }}</span><span style="font-size: 16px; font-weight: 500;">{{ s.t }}</span></div>
+          <div style="width: 1440px; height: 1000px; border-radius: 16px; overflow: hidden; box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);">
+            <dc-import name="Bundle Builder" preset="{{ s.p }}" frame-width="{{ 1440 }}" frame-height="{{ 1000 }}" hint-size="1440px,1000px" style="width: 1440px; height: 1000px;"></dc-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 32px;">
+    <h2 style="margin: 0; font-size: 40px; line-height: 44px; font-weight: 400; letter-spacing: -0.5px;">Планшет · 768px та 1024px</h2>
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 16px; font-weight: 500;">768 — один стовпець, 3 картки в ряд, нижня панель + шторка 640px</span>
+        <div style="width: 768px; height: 1024px; border-radius: 16px; overflow: hidden; box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);">
+          <dc-import name="Bundle Builder" preset="sheet" frame-width="{{ 768 }}" frame-height="{{ 1024 }}" hint-size="768px,1024px" style="width: 768px; height: 1024px;"></dc-import>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 16px; font-weight: 500;">1024 — два стовпці, бічна панель 360px, 2 картки в ряд</span>
+        <div style="width: 1024px; height: 1024px; border-radius: 16px; overflow: hidden; box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);">
+          <dc-import name="Bundle Builder" preset="two" frame-width="{{ 1024 }}" frame-height="{{ 1024 }}" hint-size="1024px,1024px" style="width: 1024px; height: 1024px;"></dc-import>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(3, 560px); gap: 32px; align-items: start;">
+    <div style="background: #fff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.04), 0px 4px 4px 0px rgba(0,0,0,0.04);">
+      <h3 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 500;">Компоненти Bundle Builder</h3>
+      <sc-for list="{{ comps }}" as="c" hint-placeholder-count="8">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; box-shadow: inset 0 1px 0 rgb(227,227,227);"><span style="font-size: 15px; font-weight: 600;">{{ c.n }}</span><span style="font-size: 14px; line-height: 20px; color: rgb(92,94,96);">{{ c.d }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.04), 0px 4px 4px 0px rgba(0,0,0,0.04);">
+      <h3 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 500;">Відповідність дизайн-системі</h3>
+      <sc-for list="{{ compliance }}" as="c" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding-top: 12px; box-shadow: inset 0 1px 0 rgb(227,227,227);"><span style="align-self: start; justify-self: start; border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 600; background: {{ c.bg }}; color: {{ c.fg }};">{{ c.s }}</span><span style="font-size: 14px; line-height: 20px; color: rgb(29,29,27);">{{ c.t }}</span></div>
+      </sc-for>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.04), 0px 4px 4px 0px rgba(0,0,0,0.04);">
+      <h3 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 500;">Комерційні припущення до підтвердження</h3>
+      <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{ assumptions }}" as="a" hint-placeholder-count="10"><li style="font-size: 14px; line-height: 20px; color: rgb(29,29,27);">{{ a }}</li></sc-for>
+      </ol>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = { s: 'Так', bg: 'rgb(117,197,37)', fg: '#fff' }, part = { s: 'Частково', bg: 'rgb(250,238,174)', fg: 'rgb(29,29,27)' }, gap = { s: 'Прогалина', bg: 'rgb(227,227,227)', fg: 'rgb(29,29,27)' };
+    return {
+      mobileStates: [
+        { n: 1, t: 'Порожній набір', p: 'empty' }, { n: 2, t: '1 продукт, без знижки', p: 'one' }, { n: 3, t: '2 продукти · −10%', p: 'two' }, { n: 4, t: '3 продукти · −15%', p: 'three' }, { n: 5, t: '4 продукти · −20%', p: 'four' },
+        { n: 6, t: 'Кількість збільшено', p: 'qty' }, { n: 7, t: 'Видалено, перерахунок', p: 'removed' }, { n: 8, t: 'Деталі продукту', p: 'details' }, { n: 9, t: 'Шторка набору', p: 'sheet' }, { n: 10, t: 'Додано в кошик', p: 'added' },
+      ],
+      deskStates: [{ n: 1, t: 'Порожній набір', p: 'empty' }, { n: 4, t: '3 продукти · −15%', p: 'three' }, { n: 5, t: 'Максимальна знижка', p: 'four' }, { n: 8, t: 'Деталі продукту', p: 'details' }, { n: 10, t: 'Додано в кошик', p: 'added' }],
+      comps: [
+        { n: 'BB / Header', d: 'Компактна шапка: назад до каталогу, логотип, кошик з лічильником. 72px десктоп, 56px мобільна.' },
+        { n: 'BB / DiscountProgress', d: 'Трек з рівнями з конфігурації. Відкритий рівень — зелена точка з галочкою; повідомлення про наступний рівень.' },
+        { n: 'BB / FilterChips + Search', d: 'Пігулки 44px (ink — активна, 1px ring — неактивна), горизонтальний скрол на мобільній.' },
+        { n: 'BB / ProductCard', d: 'Стани: default · у наборі (2px ink ring, бейдж «У наборі · N», степер) · немає в наявності.' },
+        { n: 'BB / QuantityStepper', d: 'Пігулка з −/+ (44px зони дотику), у картці, рядку набору та деталях.' },
+        { n: 'BB / BundleSlots', d: 'Слоти за кількістю одиниць; під слотами 2–4 — підписи знижок. Понад 6 — слот «+N».' },
+        { n: 'BB / BundleSummary', d: 'Бічна sticky-панель (десктоп): слоти, рядки, розрахунок, CTA. Те саме — у шторці на мобільній.' },
+        { n: 'BB / StickyBundleBar', d: 'Мобільна/планшетна: сегментований прогрес, кількість, знижка, сума, «Мій набір».' },
+        { n: 'BB / BundleCTA', d: 'Чорна пігулка «Додати набір у кошик | ціна». Неактивна до мінімуму, з підказкою.' },
+        { n: 'BB / ProductDetails', d: 'Модальне вікно (десктоп) / шторка (мобільна) без переходу зі сторінки.' },
+        { n: 'BB / AddedConfirmation + Toast', d: 'Підтвердження з умістом і економією; тост відкриття знижки та видалення з «Повернути».' },
+      ],
+      compliance: [
+        { ...ok, t: 'Шрифт Onest; заголовки Regular 58 / Medium 28 (моб.), ліди ExtraLight зі SemiBold-акцентом.' },
+        { ...ok, t: 'Кольори з токенів: ink, grey 700/600, border, surface; зелений — лише для знижок.' },
+        { ...ok, t: 'Радіуси 100 / 24 / 16 / 12 / 8, тіні card і hero, кільце 2px ink для вибраного.' },
+        { ...ok, t: 'CTA — чорна пігулка 56/48 з роздільником і ціною, як у UI kit (Cta).' },
+        { ...ok, t: 'Гуттери 140→80→40→32→16 за RESPONSIVE_RULES; на мобільній — sticky-панель знизу.' },
+        { ...part, t: 'Компоненти Figma з бандлу мають фіксовані px-розміри, тож елементи зібрано з тих самих токенів за патерном UI kit (Cta, Badge).' },
+        { ...part, t: 'Ховер/фокус/анімації в майстрах не задані: opacity 0.85 на натиск, переходи ≤0.3s.' },
+        { ...gap, t: 'Офіційні пекшоти: доступне лише фото Triple Magnesium; решта — плейсхолдери.' },
+        { ...ok, t: 'Hero лендингу не використано — каталог видно одразу.' },
+      ],
+      assumptions: [
+        'Рівні знижок 2 → 10%, 3 → 15%, 4+ → 20% (налаштовуються в Tweaks).',
+        'Базові ціни — DEMO DATA (регулярні ціни сайту на 12.11.2026, без акційних).',
+        'Знижка рахується від суми одиниць, а не унікальних SKU; дублікати дозволені.',
+        'Знижка набору не сумується з іншими акціями та промокодами.',
+        'Перелік продуктів, що беруть участь (виключено набори, аксесуари, дитячі продукти).',
+        'Relax Drink x4 шт. рахується як 1 одиниця набору.',
+        'Наявність: Collagen Nectar Jelly показано як «немає в наявності» лише для демонстрації стану.',
+        'Ліміт кількості одного продукту в наборі (зараз без ліміту).',
+        'Набір у кошику — одна логічна позиція чи окремі товари зі знижкою.',
+        'Безкоштовна доставка від 2 300 ₴ — чи враховується сума після знижки набору.',
+        'Категорії для фільтра — UX-мітки, не таксономія сайту.',
+        'Короткі переваги взято з карток сайту; потрібне погодження з регуляторною командою.',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

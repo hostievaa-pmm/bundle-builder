@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="b0092a78-8572-45d1-a1b3-f8ef38b088e8"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Збери свій набір Perla Helsa</title>
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/styles.css">
+  <script src="_ds/perla-helsa-design-system-b0c92834-77d7-449c-ae06-49b96767678c/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: rgb(250,250,250); font-family: Onest, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: rgb(29,29,27); -webkit-font-smoothing: antialiased; }
+    a { color: rgb(29,29,27); }
+    a:hover { color: rgb(92,94,96); }
+    button { font-family: inherit; }
+    @keyframes phPop { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" style="position: relative; height: {{ outerH }}; overflow: {{ outerOv }}; font-family: Onest, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: rgb(29,29,27); background: rgb(250,250,250);">
+<div style="height: {{ innerH }}; overflow-y: {{ innerOv }}; overflow-x: hidden;">
+
+  <header data-screen-label="Header" style="background: #fff; box-shadow: inset 0 -1px 0 rgb(227,227,227); padding: 0 {{ g }}px;">
+    <div style="max-width: 1640px; margin: 0 auto; height: {{ headerH }}px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;">
+      <a href="https://perlahelsa.ua/category/vse" style="display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgb(29,29,27); min-height: 44px; justify-self: start;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><span>До каталогу</span></sc-if>
+      </a>
+      <img src="assets/perla-helsa-wordmark.png" alt="Perla Helsa" style="height: {{ logoH }}px; width: auto; display: block;">
+      <div style="justify-self: end; position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 99px; background: rgb(29,29,27); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; padding: 0 4px; box-sizing: border-box;">{{ cart }}</span></sc-if>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: {{ topPad }}px {{ g }}px {{ botPad }}px;">
+    <div style="max-width: 1640px; margin: 0 auto; display: grid; grid-template-columns: {{ mainCols }}; gap: {{ gap }}px; align-items: start;">
+
+      <section data-screen-label="Catalog" style="display: flex; flex-direction: column; gap: 20px; min-width: 0;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <h1 style="margin: 0; font-size: {{ h1 }}px; line-height: {{ h1Lh }}px; font-weight: {{ h1W }}; letter-spacing: -0.5px;">Збери свій набір</h1>
+          <p style="margin: 0; font-size: {{ lead }}px; line-height: {{ leadLh }}px; font-weight: {{ leadW }}; text-wrap: pretty;">Обирай продукти для своїх потреб. Чим більше додаєш, тим <b style="font-weight: 600;">вигіднішим стає твій набір</b>.</p>
+        </div>
+
+        <sc-if value="{{ notDesk }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 15px; font-weight: 600;">1. Обери розмір набору</span>
+            <div style="display: grid; grid-template-columns: repeat({{ sizeCount }}, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ sizes }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.pick }}" style="border: 0; cursor: pointer; background: #fff; border-radius: 12px; box-shadow: {{ o.ring }}; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 64px; justify-content: center;">
+                  <span style="font-size: 15px; font-weight: 600; color: rgb(29,29,27);">{{ o.label }}</span>
+                  <span style="border-radius: 99px; background: rgb(117,197,37); color: #fff; padding: 3px 8px; font-size: 12px; font-weight: 600;">−{{ o.pct }}%</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; gap: 8px; overflow-x: auto; margin: 0 {{ chipBleed }}px; padding: 2px {{ chipPadX }}px; scrollbar-width: none;">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+            <button onClick="{{ c.pick }}" style="flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 100px; cursor: pointer; font-size: 15px; font-weight: 500; white-space: nowrap; background: {{ c.bg }}; color: {{ c.fg }}; box-shadow: {{ c.ring }}; transition: background .2s ease;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ showDemo }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size: 13px; line-height: 18px; color: rgb(92,94,96);"><span style="border-radius: 99px; background: rgb(250,238,174); padding: 3px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; color: rgb(29,29,27); margin-right: 8px;">DEMO DATA</span>Ціни умовні й потребують комерційного затвердження.</div>
+        </sc-if>
+
+        <div style="display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr)); gap: {{ gridGap }}px;">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+            <article style="background: #fff; border-radius: 16px; box-shadow: {{ p.shadow }}; padding: {{ cardPad }}px; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: box-shadow .2s ease;">
+              <div onClick="{{ p.open }}" style="position: relative; aspect-ratio: 1 / 1; border-radius: 12px; background: rgb(249,249,249); overflow: hidden; cursor: pointer;">
+                <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: {{ p.imgOp }};"></sc-if>
+                <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; opacity: {{ p.imgOp }};"><span style="font-size: 11px; letter-spacing: 0.4px; color: rgb(117,119,122); text-transform: uppercase;">Фото продукту</span><span style="font-size: 13px; line-height: 16px; color: rgb(92,94,96);">{{ p.name }}</span></div></sc-if>
+                <sc-if value="{{ p.inBundle }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; left: 8px; border-radius: 99px; background: rgb(29,29,27); color: #fff; padding: 5px 10px; font-size: 12px; font-weight: 600; line-height: 14px;">× {{ p.qty }}</span></sc-if>
+                <sc-if value="{{ p.oos }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; left: 8px; border-radius: 99px; background: #fff; color: rgb(92,94,96); padding: 5px 10px; font-size: 12px; font-weight: 500; line-height: 14px; box-shadow: inset 0 0 0 1px rgb(227,227,227);">Немає в наявності</span></sc-if>
+                <button onClick="{{ p.open }}" aria-label="Детальніше" style="position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 99px; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: rgb(29,29,27); box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.08);">i</button>
+              </div>
+              <span style="font-size: 11px; line-height: 14px; letter-spacing: 0.4px; text-transform: uppercase; color: rgb(117,119,122);">{{ p.catLabel }}</span>
+              <button onClick="{{ p.open }}" style="all: unset; cursor: pointer; font-size: {{ nameSize }}px; line-height: {{ nameLh }}px; font-weight: 500; color: rgb(28,29,30); text-wrap: pretty; flex: 1;">{{ p.name }}</button>
+              <span style="font-size: {{ priceSize }}px; line-height: 20px; font-weight: 600; color: {{ p.priceColor }};">{{ p.priceStr }}</span>
+              <sc-if value="{{ p.canAdd }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ p.add }}" style="height: {{ btnH }}px; border: 0; border-radius: 100px; background: {{ p.addBg }}; color: {{ p.addFg }}; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;" style-active="opacity: 0.85;">
+                  <svg width="20" height="20" viewBox="0 0 32 32"><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Додати
+                </button>
+              </sc-if>
+              <sc-if value="{{ p.inBundle }}" hint-placeholder-val="{{ false }}">
+                <div style="height: {{ btnH }}px; border-radius: 100px; box-shadow: inset 0 0 0 2px rgb(25,25,27); display: flex; align-items: center; justify-content: space-between; padding: 0 2px;">
+                  <button onClick="{{ p.dec }}" aria-label="Зменшити" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 9h10" stroke="rgb(29,29,27)" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+                  <span style="font-size: 16px; font-weight: 600;">{{ p.qty }}</span>
+                  <button onClick="{{ p.inc }}" aria-label="Збільшити" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{ p.incOp }};"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 4v10M4 9h10" stroke="rgb(29,29,27)" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ p.oos }}" hint-placeholder-val="{{ false }}">
+                <button disabled="" style="height: {{ btnH }}px; border: 0; border-radius: 100px; background: rgb(227,227,227); color: rgb(92,94,96); font-size: 14px; font-weight: 600; cursor: not-allowed;">Немає в наявності</button>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 12px; line-height: 18px; color: rgb(117,119,122);">Дієтична добавка не є лікарським засобом. Перед застосуванням проконсультуйся з лікарем, особливо якщо обираєш кілька продуктів одночасно.</p>
+      </section>
+
+      <aside data-screen-label="Bundle configurator" style="position: {{ cfgPos }}; top: {{ cfgTop }}; bottom: {{ cfgBottom }}; left: {{ cfgLR }}; right: {{ cfgLR }}; z-index: {{ cfgZ }}; margin: 0 auto; width: 100%; max-width: {{ cfgMaxW }}; max-height: {{ cfgMaxH }}; transform: {{ cfgY }}; transition: transform .3s ease; background: #fff; border-radius: {{ cfgRadius }}; box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.04), 0px 4px 4px 0px rgba(0,0,0,0.04), 0px 1.5px 8px 0px rgba(0,0,0,0.04), 0px 8px 8px 0px rgba(0,0,0,0.01), 0px 24px 16px 0px rgba(0,0,0,0.02); display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;">
+        <sc-if value="{{ notDesk }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 4px 20px;">
+            <span style="font-size: 20px; font-weight: 500;">Твій набір</span>
+            <button onClick="{{ closeSheet }}" aria-label="Закрити" style="width: 44px; height: 44px; border: 0; border-radius: 99px; background: rgb(249,249,249); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8" stroke="rgb(29,29,27)" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+          </div>
+        </sc-if>
+        <div style="overflow-y: auto; padding: {{ cfgPad }}; display: flex; flex-direction: column; gap: 24px;">
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <h2 style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 500;">1. Обери розмір набору</h2>
+            <div style="display: grid; grid-template-columns: repeat({{ sizeCount }}, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ sizes }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.pick }}" style="position: relative; border: 0; cursor: pointer; background: #fff; border-radius: 16px; box-shadow: {{ o.ring }}; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: box-shadow .2s ease;">
+                  <span style="font-size: 28px; line-height: 30px; font-weight: 500; color: rgb(29,29,27);">{{ o.min }}</span>
+                  <span style="font-size: 13px; color: rgb(92,94,96);">{{ o.word }}</span>
+                  <span style="border-radius: 99px; background: rgb(117,197,37); color: #fff; padding: 4px 10px; font-size: 13px; font-weight: 600;">−{{ o.pct }}%</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+              <h2 style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 500;">2. Обери продукти</h2>
+              <span style="font-size: 15px; font-weight: 600; color: {{ counterColor }};">{{ units }}/{{ size }}</span>
+            </div>
+            <div style="height: 4px; border-radius: 4px; background: rgb(227,227,227); overflow: hidden;"><div style="height: 100%; width: {{ fillPct }}%; background: {{ fillBg }}; transition: width .3s ease;"></div></div>
+            <div style="display: grid; grid-template-columns: repeat({{ size }}, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+                <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 12px; background: {{ s.bg }}; box-shadow: {{ s.ring }}; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                  <sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ s.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;"></sc-if>
+                  <sc-if value="{{ s.filledNoImg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; line-height: 13px; text-align: center; padding: 6px; color: rgb(92,94,96);">{{ s.short }}</span></sc-if>
+                  <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgb(176,176,176);"><svg width="22" height="22" viewBox="0 0 32 32"><path d="M16 9v14M9 16h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-size: 12px; color: rgb(117,119,122);">{{ s.n }}</span></span></sc-if>
+                  <sc-if value="{{ s.filled }}" hint-placeholder-val="{{ false }}"><button onClick="{{ s.remove }}" aria-label="Прибрати" style="position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 99px; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.1);"><svg width="12" height="12" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8" stroke="rgb(29,29,27)" stroke-width="2" stroke-linecap="round"></path></svg></button></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size: 14px; line-height: 20px; font-weight: 500; color: {{ msgColor }};">{{ slotMsg }}</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <h2 style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 500;">3. Підтверди свій набір</h2>
+            <div style="border-radius: 16px; box-shadow: inset 0 0 0 2px rgb(25,25,27); padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+              <span style="width: 20px; height: 20px; border-radius: 99px; box-shadow: inset 0 0 0 6px rgb(25,25,27); flex: none;"></span>
+              <span style="flex: 1; font-size: 15px; font-weight: 500;">Разова покупка</span>
+              <span style="display: flex; align-items: baseline; gap: 8px;"><span style="font-size: 17px; font-weight: 600;">{{ totalStr }}</span><sc-if value="{{ hasSavings }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: rgb(176,176,176); text-decoration: line-through;">{{ subtotalStr }}</span></sc-if></span>
+            </div>
+            <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column;">
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="0">
+                  <div style="display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; align-items: center; padding: 6px 0; box-shadow: inset 0 -1px 0 rgb(227,227,227);">
+                    <span style="font-size: 14px; line-height: 18px; min-width: 0;">{{ r.name }}</span>
+                    <div style="display: flex; align-items: center; border-radius: 100px; box-shadow: inset 0 0 0 1px rgb(227,227,227); height: 40px;">
+                      <button onClick="{{ r.dec }}" aria-label="Зменшити" style="width: 36px; height: 40px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M4 9h10" stroke="rgb(29,29,27)" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+                      <span style="font-size: 14px; font-weight: 600; min-width: 14px; text-align: center;">{{ r.qty }}</span>
+                      <button onClick="{{ r.inc }}" aria-label="Збільшити" style="width: 36px; height: 40px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{ incOp }};"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M9 4v10M4 9h10" stroke="rgb(29,29,27)" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+                    </div>
+                    <span style="font-size: 14px; color: rgb(92,94,96); min-width: 64px; text-align: right;">{{ r.sumStr }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px;">
+              <div style="display: flex; justify-content: space-between; color: rgb(92,94,96);"><span>Сума без знижки</span><span>{{ subtotalStr }}</span></div>
+              <div style="display: flex; justify-content: space-between; color: rgb(2,122,26);"><span>Знижка набору −{{ pct }}%</span><span>−{{ discountStr }}</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; box-shadow: inset 0 1px 0 rgb(227,227,227);"><span style="font-weight: 500;">Разом</span><span style="font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.5px;">{{ totalStr }}</span></div>
+              <sc-if value="{{ hasSavings }}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-end; font-size: 14px; font-weight: 600; color: rgb(2,122,26);">Ти заощаджуєш {{ discountStr }}</div></sc-if>
+            </div>
+          </div>
+        </div>
+        <div style="padding: {{ ctaPad }}; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 rgb(227,227,227);">
+          <button onClick="{{ addToCart }}" disabled="{{ ctaDisabled }}" style="height: {{ ctaH }}px; border: 0; border-radius: 100px; background: {{ ctaBg }}; color: {{ ctaFg }}; cursor: {{ ctaCursor }}; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; font-size: {{ ctaSize }}px; font-weight: 600; letter-spacing: -0.18px; white-space: nowrap;" style-active="opacity: 0.85;">
+            <span>Додати набір у кошик</span>
+            <sc-if value="{{ ctaReady }}" hint-placeholder-val="{{ false }}"><span style="width: 1px; height: 16px; background: #fff;"></span><span>{{ totalStr }}</span></sc-if>
+          </button>
+          <div style="font-size: 12px; line-height: 17px; color: rgb(117,119,122); text-align: center;">{{ ctaHelper }}</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <sc-if value="{{ notDesk }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Sticky bundle bar" style="position: sticky; bottom: 0; z-index: 5; background: #fff; box-shadow: 0px -2px 10px 0px rgba(0,0,0,0.08); padding: 10px {{ g }}px 12px;">
+      <div style="max-width: 704px; margin: 0 auto; display: flex; align-items: center; gap: 12px;">
+        <button onClick="{{ openSheet }}" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;">
+          <span style="display: flex; gap: 4px;">
+            <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3"><span style="width: 32px; height: 32px; border-radius: 8px; background: {{ s.bg }}; box-shadow: {{ s.ring }}; overflow: hidden; display: block;"><sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ s.img }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;"></sc-if></span></sc-for>
+          </span>
+          <span style="display: flex; flex-direction: column; min-width: 0;">
+            <span style="font-size: 12px; line-height: 16px; color: rgb(92,94,96);">{{ units }}/{{ size }} · −{{ pct }}%</span>
+            <span style="font-size: 17px; line-height: 22px; font-weight: 600;">{{ totalStr }}</span>
+          </span>
+        </button>
+        <button onClick="{{ barAction }}" style="flex: none; height: 48px; padding: 0 18px; border: 0; border-radius: 100px; background: rgb(29,29,27); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;" style-active="opacity: 0.85;">{{ barLabel }}</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<sc-if value="{{ notDesk }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSheet }}" style="position: {{ ovPos }}; inset: 0; z-index: 20; background: rgba(29,29,27,0.4); opacity: {{ sheetOp }}; pointer-events: {{ sheetPe }}; transition: opacity .3s ease;"></div>
+</sc-if>
+
+<sc-if value="{{ hasPending }}" hint-placeholder-val="{{ false }}">
+  <div style="position: {{ ovPos }}; inset: 0; z-index: 35; background: rgba(29,29,27,0.4); display: flex; align-items: {{ modalAlign }}; justify-content: center; padding: {{ modalPad }};">
+    <div data-screen-label="Resize confirm" style="background: #fff; width: 100%; max-width: 460px; border-radius: {{ modalRadius }}; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; animation: phPop .25s ease;">
+      <h3 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 500;">Зменшити набір до {{ pend.size }} {{ pend.word }}?</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: rgb(92,94,96);">{{ pend.msg }}</p>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ pend.rows }}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; box-shadow: inset 0 -1px 0 rgb(227,227,227);">
+            <span style="font-size: 14px; min-width: 0;">{{ r.name }} × {{ r.qty }}</span>
+            <button onClick="{{ r.dec }}" style="flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1px rgb(227,227,227); font-size: 13px; font-weight: 600; cursor: pointer;">Прибрати 1</button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button onClick="{{ cancelPending }}" style="flex: 1; height: 48px; border: 0; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1px rgb(227,227,227); font-size: 15px; font-weight: 600; cursor: pointer;">Скасувати</button>
+        <button onClick="{{ confirmPending }}" disabled="{{ pend.blocked }}" style="flex: 1; height: 48px; border: 0; border-radius: 100px; background: {{ pend.bg }}; color: {{ pend.fg }}; font-size: 15px; font-weight: 600; cursor: pointer;">Підтвердити</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDetail }}" style="position: {{ ovPos }}; inset: 0; z-index: 30; background: rgba(29,29,27,0.4); display: flex; align-items: {{ modalAlign }}; justify-content: center; padding: {{ modalPad }};">
+    <div onClick="{{ stop }}" data-screen-label="Product details" style="background: #fff; width: 100%; max-width: 820px; max-height: 92%; overflow-y: auto; border-radius: {{ modalRadius }}; display: grid; grid-template-columns: {{ detailCols }}; animation: phPop .25s ease;">
+      <div style="position: relative; background: rgb(249,249,249); aspect-ratio: {{ detailImgRatio }}; display: flex; align-items: center; justify-content: center;">
+        <sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.img }}" alt="{{ d.name }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></sc-if>
+        <sc-if value="{{ d.noImg }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: rgb(117,119,122);">Офіційне фото продукту</span></sc-if>
+        <button onClick="{{ closeDetail }}" aria-label="Закрити" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 99px; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8" stroke="rgb(29,29,27)" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+      </div>
+      <div style="padding: {{ detailPad }}; display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+        <span style="font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; color: rgb(117,119,122);">{{ d.catLabel }}</span>
+        <h3 style="margin: 0; font-size: {{ detailTitle }}px; line-height: 1.15; font-weight: 500; letter-spacing: -0.5px;">{{ d.name }}</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <sc-for list="{{ d.tags }}" as="t" hint-placeholder-count="3"><span style="border-radius: 100px; background: rgb(249,249,249); padding: 6px 12px; font-size: 13px;">{{ t }}</span></sc-for>
+        </div>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: rgb(92,94,96);">{{ d.benefit }}</p>
+        <sc-if value="{{ d.hasFormat }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px;">{{ d.format }}</div></sc-if>
+        <div style="border-radius: 12px; background: rgb(250,250,250); padding: 14px 16px; font-size: 13px; line-height: 19px; color: rgb(92,94,96);">Склад, спосіб застосування та застереження — на <a href="{{ d.url }}" target="_blank" rel="noopener">сторінці продукту</a>. Дієтична добавка не є лікарським засобом.</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto;">
+          <span style="font-size: 24px; font-weight: 600;">{{ d.priceStr }}</span>
+          <sc-if value="{{ d.canAdd }}" hint-placeholder-val="{{ true }}"><button onClick="{{ d.add }}" style="height: 48px; padding: 0 24px; border: 0; border-radius: 100px; background: rgb(29,29,27); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;">Додати в набір</button></sc-if>
+          <sc-if value="{{ d.inBundle }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; font-weight: 600; color: rgb(2,122,26);">У наборі × {{ d.qty }}</span></sc-if>
+          <sc-if value="{{ d.oos }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: rgb(92,94,96);">Немає в наявності</span></sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasAdded }}" hint-placeholder-val="{{ false }}">
+  <div style="position: {{ ovPos }}; inset: 0; z-index: 40; background: rgba(29,29,27,0.4); display: flex; align-items: {{ modalAlign }}; justify-content: center; padding: {{ modalPad }};">
+    <div data-screen-label="Added to cart" style="background: #fff; width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; border-radius: {{ modalRadius }}; padding: 28px 24px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; animation: phPop .25s ease;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;">
+        <span style="width: 56px; height: 56px; border-radius: 99px; background: rgb(117,197,37); display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 14 14" fill="none"><path d="M3 7.2l2.6 2.6L11 4.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <h2 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 500; letter-spacing: -0.5px;">Набір додано в кошик</h2>
+        <p style="margin: 0; font-size: 15px; color: rgb(92,94,96);">{{ added.unitsLabel }} зі знижкою −{{ added.pct }}%</p>
+      </div>
+      <div style="display: flex; flex-direction: column; border-radius: 12px; background: rgb(250,250,250); padding: 4px 16px;">
+        <sc-for list="{{ added.rows }}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px; box-shadow: inset 0 -1px 0 rgb(227,227,227);"><span>{{ r.name }} × {{ r.qty }}</span><span style="color: rgb(92,94,96); white-space: nowrap;">{{ r.sumStr }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; padding: 12px 0 6px; font-size: 14px; color: rgb(2,122,26); font-weight: 600;"><span>Економія</span><span>−{{ added.discountStr }}</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0 12px;"><span style="font-weight: 500;">Разом</span><span style="font-size: 24px; font-weight: 600;">{{ added.totalStr }}</span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button onClick="{{ checkout }}" style="height: 56px; border: 0; border-radius: 100px; background: rgb(29,29,27); color: #fff; font-size: 17px; font-weight: 600; cursor: pointer;">Оформити замовлення</button>
+        <button onClick="{{ continueShopping }}" style="height: 56px; border: 0; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1px rgb(227,227,227); font-size: 17px; font-weight: 600; cursor: pointer;">Продовжити покупки</button>
+        <sc-if value="{{ added.checkoutHint }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: rgb(117,119,122); text-align: center;">Прототип: оформлення замовлення не підключено до магазину.</div></sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position: {{ ovPos }}; left: 50%; bottom: {{ toastBottom }}px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); width: max-content; background: rgb(29,29,27); color: #fff; border-radius: 100px; padding: 12px 20px; font-size: 14px; line-height: 18px; box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.12); animation: phPop .25s ease;">{{ toastText }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tiers&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;2:10, 3:15, 4:20&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Комерційні правила&quot;}, &quot;defaultSize&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 3, &quot;min&quot;: 1, &quot;max&quot;: 10, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Комерційні правила&quot;}, &quot;showDemo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Комерційні правила&quot;}, &quot;preset&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;live&quot;, &quot;options&quot;: [&quot;live&quot;, &quot;empty&quot;, &quot;partial&quot;, &quot;full&quot;, &quot;dup&quot;, &quot;resize&quot;, &quot;sheet&quot;, &quot;details&quot;, &quot;added&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Прототип&quot;}, &quot;frameWidth&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;number&quot;}, &quot;frameHeight&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;number&quot;}}">
+const IMG_MG = 'assets/triple-magnesium-stone.jpg';
+const CATL = { sleep: 'Сон і спокій', base: 'Базова підтримка', focus: 'Енергія та фокус', beauty: 'Краса', digest: 'Травлення' };
+const PRODUCTS = [
+  { id: 'mg', name: 'Triple Magnesium + B6', benefit: 'Зміцнює нервову систему, покращує сон, знижує тривожність', cats: ['sleep', 'focus'], price: 1245, img: IMG_MG, url: 'https://perlahelsa.ua/triple-magnesium', tags: ['Зниження стресу', 'Настрій і сон', 'Концентрація', "Здоров'я серця"] },
+  { id: 'sleeps-strong', name: 'Sleeps Strong', benefit: 'Допомагає швидше заснути і якісно відпочити, продовжує глибокий сон', cats: ['sleep'], price: 895, url: 'https://perlahelsa.ua/sleeps-melatonin', tags: ['Міцний сон', 'Розслаблення', 'Відпочинок'] },
+  { id: 'sleeps-gentle', name: 'Sleeps Gentle', benefit: 'Полегшує засинання, делікатно заспокоює та розслабляє', cats: ['sleep'], price: 795, url: 'https://perlahelsa.ua/sleeps-melatonin', tags: ['Міцний сон', 'Розслаблення', 'Відпочинок'] },
+  { id: 'crystal', name: 'Crystal Mind', benefit: 'Підтримує фокус, памʼять і стійкість до стресу щодня', cats: ['focus', 'sleep'], price: 1445, url: 'https://perlahelsa.ua/crystal-mind', tags: ["Пам'ять і мозок", 'Нервова система', 'Зниження стресу', 'Концентрація'] },
+  { id: 'omega-tuna', name: 'Омега-3 із Тунця', benefit: 'Для базової щоденної підтримки самопочуття, роботи мозку та зору', cats: ['base'], price: 1445, url: 'https://perlahelsa.ua/ryibnyiy-zhir-tunets', tags: ["Пам'ять і мозок", 'Серце', 'Нервова система'] },
+  { id: 'd3k2', name: 'Вітамін D3 5000 + K2 MATCH', benefit: 'Підтримує нормальний обмін кальцію, міцність кісток і здоровʼя серця', cats: ['base'], price: 996, url: 'https://perlahelsa.ua/vitamin-d3-k2-match', tags: ['Кістки', 'Міцний імунітет', "М'язи", 'Зуби'] },
+  { id: 'omega-cod', name: 'Омега-3 із Тріски', benefit: 'Зміцнює імунітет, підтримує здоровʼя шкіри', cats: ['base'], price: 995, url: 'https://perlahelsa.ua/ryibiy-zhir-iz-pecheni-tresky', tags: ['Нервова система', 'Міцний імунітет', 'Шкіра', 'Зір'] },
+  { id: 'd3-2000', name: 'Вітамін D3 2000 IU', benefit: 'Підсилює імунітет, підтримує міцність кісток та здоровʼя мʼязів', cats: ['base'], price: 639, url: 'https://perlahelsa.ua/vitamin-d3-2000', tags: ['Міцний імунітет', 'Настрій', 'Шкіра і волосся'] },
+  { id: 'protein', name: 'Daily Vegan Protein', benefit: "Доповнює раціон рослинним білком і підтримує м'язи", cats: ['focus'], price: 1695, url: 'https://perlahelsa.ua/daily-vegan-protein', tags: ["М'язи", 'Метаболізм', 'Витривалість', 'Відновлення'] },
+  { id: 'iron', name: 'Liposomal Iron', benefit: 'Підвищує енергію, покращує стан волосся, нігтів і обличчя', cats: ['focus', 'beauty'], price: 1295, url: 'https://perlahelsa.ua/liposomal-iron', tags: ['Волосся', 'Нігті', 'Поповнення дефіцитів'] },
+  { id: 'nectar', name: 'Collagen Nectar', benefit: 'Підтримує еластичність та пружність шкіри, сприяє здоровому вигляду волосся та нігтів', format: 'Смак: манго-ананас', cats: ['beauty'], price: 1795, url: 'https://perlahelsa.ua/collagen-nectar', tags: ['Волосся', 'Шкіра', 'Нігті', 'Еластичність'] },
+  { id: 'collagen', name: 'Морський колаген у стіках', benefit: 'Підтримує пружність шкіри, здоровʼя волосся, суглобів і кісток', cats: ['beauty'], price: 1395, url: 'https://perlahelsa.ua/collagen', tags: ['Кістки', 'Волосся', 'Пружна шкіра', 'Нігті'] },
+  { id: 'jelly', name: 'Collagen Nectar Jelly у стіках', benefit: 'Підтримує еластичність шкіри, сприяє здоровому вигляду волосся та нігтів', format: 'Смак: манго-ананас', cats: ['beauty'], price: 1795, oos: true, url: 'https://perlahelsa.ua/collagen-nectar-jelly', tags: ['Волосся', 'Шкіра', 'Нігті', 'Еластичність'] },
+  { id: 'synbiotic', name: 'Synbiotic 3 in 1', benefit: 'Сприяє комфорту травлення, підтримує мікрофлору кишківника', cats: ['digest'], price: 1395, url: 'https://perlahelsa.ua/synbiotic-3-in-1', tags: ['Метаболізм', 'Енергія та бадьорість', 'Загальне здоровʼя'] },
+  { id: 'fiber', name: 'Daily Fiber GLP-1 Booster', benefit: 'Допомагає насичуватись меншими порціями', cats: ['digest'], price: 1445, url: 'https://perlahelsa.ua/daily-fiber-glp-1-booster', tags: ['Метаболізм', 'Загальне здоровʼя'] },
+  { id: 'relax', name: 'Relax Drink x4 шт.', benefit: 'Допомагає відпустити напругу й знайти внутрішню гармонію', format: 'Набір x4 шт', cats: ['sleep'], price: 545, url: 'https://perlahelsa.ua/relax-drink', tags: ['Відновлення', 'Зниження стресу', 'Розслаблення'] },
+];
+const CATS = [['all', 'Усі продукти'], ...Object.entries(CATL)];
+const BY = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+const pl = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'продукт' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'продукти' : 'продуктів'; };
+const F3 = { mg: 1, 'omega-tuna': 1, d3k2: 1 };
+const PRESETS = { empty: {}, partial: { mg: 1, 'omega-tuna': 1 }, full: F3, dup: { mg: 2, 'omega-tuna': 1 }, resize: F3, sheet: { mg: 1, 'omega-tuna': 1 }, details: { mg: 1 }, added: F3 };
+const RING_OFF = 'inset 0 0 0 1px rgb(227,227,227)', RING_ON = 'inset 0 0 0 2px rgb(25,25,27)';
+const CARD = '0px 1px 2px 0px rgba(0,0,0,0.04), 0px 4px 4px 0px rgba(0,0,0,0.04), 0px 1.5px 8px 0px rgba(0,0,0,0.04), 0px 24px 16px 0px rgba(0,0,0,0.02)';
+const cnt = it => Object.values(it).reduce((a, b) => a + b, 0);
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.rootRef = React.createRef();
+    this.state = { w: props.frameWidth || (typeof window !== 'undefined' ? window.innerWidth : 1440), cat: 'all', cart: 0, ...this.presetState(props.preset) };
+  }
+  presetState(pr) {
+    pr = pr || 'live';
+    const items = { ...(PRESETS[pr] || {}) }, order = Object.keys(items);
+    const s = { size: this.defSize(), items, order, detail: pr === 'details' ? 'crystal' : null, sheet: pr === 'sheet', added: null, pending: null, toast: null };
+    if (pr === 'resize') s.pending = { size: this.sizes()[0].min, items: { ...items }, order };
+    if (pr === 'added') { s.added = this.snap(items, order); s.cart = 1; s.items = {}; s.order = []; }
+    return s;
+  }
+  sizes() {
+    const raw = this.props.tiers ?? '2:10, 3:15, 4:20';
+    const t = String(raw).split(',').map(s => s.split(':').map(x => parseFloat(x))).filter(a => a.length === 2 && a[0] >= 1 && !isNaN(a[1])).map(([min, pct]) => ({ min: Math.round(min), pct })).sort((a, b) => a.min - b.min);
+    return t.length ? t : [{ min: 3, pct: 15 }];
+  }
+  defSize() { const s = this.sizes(), d = this.props.defaultSize ?? 3; return (s.find(x => x.min === d) || s[Math.floor(s.length / 2)]).min; }
+  pctFor(size) { const t = this.sizes().find(x => x.min === size); return t ? t.pct : 0; }
+  snap(items, order, size) {
+    const sz = size || this.state?.size || this.defSize(), pct = this.pctFor(sz);
+    const rows = order.filter(id => items[id]).map(id => ({ name: BY[id].name, qty: items[id], sumStr: fmt(BY[id].price * items[id]) }));
+    const u = cnt(items), sub = order.reduce((a, id) => a + (items[id] || 0) * BY[id].price, 0), disc = Math.round(sub * pct / 100);
+    return { rows, unitsLabel: `${u} ${pl(u)}`, pct, discountStr: fmt(disc), totalStr: fmt(sub - disc), checkoutHint: false };
+  }
+  componentDidMount() {
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this.ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (w && w !== this.state.w) this.setState({ w }); }); this.ro.observe(el); }
+  }
+  componentDidUpdate(pp) {
+    if (pp.preset !== this.props.preset) this.setState(this.presetState(this.props.preset));
+    else if (pp.tiers !== this.props.tiers && !this.sizes().some(s => s.min === this.state.size)) this.setState({ size: this.defSize() });
+  }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); clearTimeout(this.tt); }
+  flash(t) { clearTimeout(this.tt); this.setState({ toast: t }); this.tt = setTimeout(() => this.setState({ toast: null }), 2800); }
+  add(id) {
+    const S = this.state;
+    if (cnt(S.items) >= S.size) return this.flash('Набір заповнено. Прибери продукт або обери більший розмір.');
+    const items = { ...S.items, [id]: (S.items[id] || 0) + 1 };
+    const order = S.order.includes(id) ? S.order : [...S.order, id];
+    this.setState({ items, order });
+    if (cnt(items) === S.size) this.flash(`Набір готовий — знижка −${this.pctFor(S.size)}%`);
+  }
+  dec(id) {
+    const S = this.state, q = S.items[id] || 0, items = { ...S.items };
+    if (q <= 1) delete items[id]; else items[id] = q - 1;
+    this.setState({ items, order: q <= 1 ? S.order.filter(x => x !== id) : S.order });
+  }
+  pickSize(min) {
+    const S = this.state;
+    if (min === S.size) return;
+    if (cnt(S.items) <= min) this.setState({ size: min });
+    else this.setState({ pending: { size: min, items: { ...S.items }, order: S.order } });
+  }
+  pendDec(id) {
+    const p = this.state.pending, items = { ...p.items }, q = items[id];
+    if (q <= 1) delete items[id]; else items[id] = q - 1;
+    this.setState({ pending: { ...p, items, order: q <= 1 ? p.order.filter(x => x !== id) : p.order } });
+  }
+
+  renderVals() {
+    const S = this.state, w = S.w || 1440, sizes = this.sizes(), size = S.size, pct = this.pctFor(size);
+    const mob = w < 768, tab = w >= 768 && w < 1024, desk = w >= 1024;
+    const g = mob ? 16 : tab ? 32 : w < 1440 ? Math.round(40 + (w - 1024) / 416 * 40) : Math.round(80 + Math.min(1, (w - 1440) / 480) * 60);
+    const cw = Math.min(w - 2 * g, 1640), gap = desk ? (w >= 1440 ? 40 : 24) : 24;
+    const cfgW = w >= 1440 ? Math.round(cw * 0.33) : 380;
+    const catW = desk ? cw - cfgW - gap : cw;
+    const cols = mob ? 2 : Math.max(2, Math.floor((catW + 16) / 200));
+    const embedded = !!this.props.frameHeight;
+    const items = S.items, units = cnt(items), full = units >= size;
+    const subtotal = S.order.reduce((a, id) => a + (items[id] || 0) * BY[id].price, 0);
+    const discount = Math.round(subtotal * pct / 100), total = subtotal - discount;
+    const showDemo = this.props.showDemo ?? true;
+    const left = size - units;
+
+    const products = PRODUCTS.filter(p => S.cat === 'all' || p.cats.includes(S.cat)).map(p => {
+      const qty = items[p.id] || 0;
+      return { ...p, qty, catLabel: CATL[p.cats[0]], inBundle: qty > 0 && !p.oos, canAdd: qty === 0 && !p.oos, oos: !!p.oos, hasImg: !!p.img, noImg: !p.img, imgOp: p.oos ? 0.45 : 1, priceStr: fmt(p.price), priceColor: p.oos ? 'rgb(117,119,122)' : 'rgb(29,29,27)', shadow: qty ? RING_ON + ', ' + CARD : CARD, addBg: full ? 'rgb(227,227,227)' : 'rgb(29,29,27)', addFg: full ? 'rgb(92,94,96)' : '#fff', incOp: full ? 0.3 : 1, add: () => this.add(p.id), inc: () => this.add(p.id), dec: () => this.dec(p.id), open: () => this.setState({ detail: p.id }) };
+    });
+    const unitList = []; S.order.forEach(id => { for (let i = 0; i < (items[id] || 0); i++) unitList.push(BY[id]); });
+    const slots = Array.from({ length: size }, (_, i) => { const p = unitList[i]; return { n: i + 1, img: p && p.img, hasImg: !!(p && p.img), filledNoImg: !!(p && !p.img), short: p ? p.name : '', empty: !p, filled: !!p, bg: p ? 'rgb(249,249,249)' : '#fff', ring: p ? 'none' : RING_OFF, remove: p ? () => this.dec(p.id) : null }; });
+    const rows = S.order.filter(id => items[id]).map(id => ({ name: BY[id].name, qty: items[id], sumStr: fmt(BY[id].price * items[id]), inc: () => this.add(id), dec: () => this.dec(id) }));
+    const slotMsg = units === 0 ? `Обери ${size} ${pl(size)} — можна кілька однакових.` : full ? `Набір готовий. Знижка −${pct}% застосована.` : `Ще ${left} ${pl(left)} — і набір готовий.`;
+
+    const P = S.pending;
+    let pend = { rows: [] };
+    if (P) {
+      const pu = cnt(P.items), extra = pu - P.size;
+      pend = { size: P.size, word: pl(P.size), blocked: extra > 0, bg: extra > 0 ? 'rgb(227,227,227)' : 'rgb(29,29,27)', fg: extra > 0 ? 'rgb(92,94,96)' : '#fff', msg: extra > 0 ? `У наборі ${pu} ${pl(pu)}. Прибери ще ${extra} ${pl(extra)}, щоб підтвердити.` : 'Готово. Підтверди новий розмір набору.', rows: P.order.filter(id => P.items[id]).map(id => ({ name: BY[id].name, qty: P.items[id], dec: () => this.pendDec(id) })) };
+    }
+    const d0 = S.detail && BY[S.detail], dq = d0 ? items[d0.id] || 0 : 0;
+    const d = d0 ? { ...d0, qty: dq, catLabel: CATL[d0.cats[0]], hasImg: !!d0.img, noImg: !d0.img, hasFormat: !!d0.format, oos: !!d0.oos, canAdd: !dq && !d0.oos, inBundle: dq > 0, priceStr: fmt(d0.price), add: () => this.add(d0.id) } : { tags: [] };
+    const open = S.sheet;
+
+    return {
+      rootRef: this.rootRef, outerH: embedded ? this.props.frameHeight + 'px' : 'auto', outerOv: embedded ? 'hidden' : 'visible', innerH: embedded ? '100%' : 'auto', innerOv: embedded ? 'auto' : 'visible', ovPos: embedded ? 'absolute' : 'fixed',
+      g, gap, desk, notDesk: !desk, headerH: mob ? 56 : 72, logoH: mob ? 22 : 28, topPad: mob ? 20 : 32, botPad: mob ? 32 : 80,
+      mainCols: desk ? `minmax(0,1fr) ${cfgW}px` : 'minmax(0,1fr)',
+      h1: mob ? 28 : tab ? 36 : 40, h1Lh: mob ? 32 : tab ? 40 : 44, h1W: mob ? 500 : 400, lead: mob ? 15 : 17, leadLh: mob ? 22 : 24, leadW: mob ? 400 : 300,
+      sizes: sizes.map(o => ({ ...o, word: pl(o.min), label: `${o.min} ${pl(o.min)}`, ring: o.min === size ? RING_ON : RING_OFF, pick: () => this.pickSize(o.min) })), sizeCount: sizes.length,
+      chipBleed: mob ? -16 : 0, chipPadX: mob ? 16 : 0,
+      cats: CATS.map(([id, label]) => { const on = S.cat === id; return { label, bg: on ? 'rgb(29,29,27)' : '#fff', fg: on ? '#fff' : 'rgb(29,29,27)', ring: on ? 'none' : RING_OFF, pick: () => this.setState({ cat: id }) }; }),
+      showDemo, cols, gridGap: mob ? 8 : 16, cardPad: mob ? 8 : 12, nameSize: mob ? 14 : 15, nameLh: mob ? 18 : 20, priceSize: mob ? 15 : 16, btnH: mob ? 44 : 44,
+      products,
+      cfgPos: desk ? 'sticky' : (embedded ? 'absolute' : 'fixed'), cfgTop: desk ? '24px' : 'auto', cfgBottom: desk ? 'auto' : '0', cfgLR: desk ? 'auto' : '0', cfgZ: desk ? 1 : 21,
+      cfgMaxW: desk ? 'none' : tab ? '640px' : '100%', cfgMaxH: desk ? (embedded ? (this.props.frameHeight - 48) + 'px' : 'calc(100vh - 48px)') : '90%', cfgY: desk ? 'none' : open ? 'translateY(0)' : 'translateY(105%)', cfgRadius: desk ? '24px' : '24px 24px 0 0',
+      cfgPad: desk ? '24px 24px 20px' : '8px 20px 16px', ctaPad: desk ? '16px 24px 24px' : '12px 16px 16px', ctaH: desk ? 56 : 48, ctaSize: desk ? 17 : 15,
+      units, size, pct, fillPct: Math.min(100, units / size * 100), fillBg: full ? 'rgb(117,197,37)' : 'rgb(29,29,27)', counterColor: full ? 'rgb(2,122,26)' : 'rgb(29,29,27)', msgColor: full ? 'rgb(2,122,26)' : 'rgb(29,29,27)', slots, slotMsg,
+      rows, hasRows: rows.length > 0, incOp: full ? 0.3 : 1,
+      subtotalStr: fmt(subtotal), discountStr: fmt(discount), totalStr: fmt(total), hasSavings: discount > 0,
+      ctaDisabled: !full, ctaReady: full, ctaBg: full ? 'rgb(29,29,27)' : 'rgb(227,227,227)', ctaFg: full ? '#fff' : 'rgb(92,94,96)', ctaCursor: full ? 'pointer' : 'not-allowed',
+      ctaHelper: full ? 'Разова покупка · знижка набору не сумується з іншими акціями.' : `Додай ще ${left} ${pl(left)}, щоб завершити набір.`,
+      addToCart: () => { if (!full) return; clearTimeout(this.tt); this.setState({ added: this.snap(items, S.order, size), cart: S.cart + 1, sheet: false, toast: null }); },
+      openSheet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }), sheetOp: open ? 1 : 0, sheetPe: open ? 'auto' : 'none',
+      barLabel: full ? 'Додати в кошик' : 'Мій набір', barAction: () => full ? this.setState({ added: this.snap(items, S.order, size), cart: S.cart + 1 }) : this.setState({ sheet: true }),
+      hasPending: !!P, pend, cancelPending: () => this.setState({ pending: null }), confirmPending: () => { if (P && cnt(P.items) <= P.size) this.setState({ size: P.size, items: P.items, order: P.order, pending: null }); },
+      hasDetail: !!d0, d, closeDetail: () => this.setState({ detail: null }), stop: e => e.stopPropagation(),
+      modalAlign: mob ? 'flex-end' : 'center', modalPad: mob ? '0' : '32px', modalRadius: mob ? '24px 24px 0 0' : '24px', detailCols: mob ? '1fr' : '1fr 1fr', detailImgRatio: mob ? '4 / 3' : 'auto', detailPad: mob ? '20px 20px 24px' : '32px', detailTitle: mob ? 24 : 32,
+      hasAdded: !!S.added, added: S.added || { rows: [] },
+      checkout: () => this.setState({ added: { ...S.added, checkoutHint: true } }),
+      continueShopping: () => this.setState({ added: null, items: {}, order: [], cat: 'all' }),
+      hasCart: S.cart > 0, cart: S.cart,
+      hasToast: !!S.toast, toastText: S.toast, toastBottom: desk ? 32 : 96,
+    };
+  }
+}
+</script>
+</body>
+</html>
